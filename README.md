@@ -52,6 +52,19 @@ Dunkel folgt der Systemeinstellung. `<html data-theme="light">` oder `data-theme
 
 Dazu `--stripe` (Akzentstreifen als Verlauf), `--radius-card`, `--radius-field`, `--radius-button`, `--radius-segmented`, `--radius-segment` und `--touch-min` (Mindesthöhe von Bedienelementen).
 
+## Neue Version
+
+Eine Farbe oder Form ändern heisst, alle Nutzer nachzuziehen. Immer in dieser Reihenfolge:
+
+| Schritt | Repository | Wer | Was |
+|---|---|---|---|
+| 1 | `klar-design` | Claude oder Codex | PR: `tokens/*.json` ändern, `npm run build`, `npm test`, Version in `package.json` erhöhen, CHANGELOG. Merge nach OK. |
+| 2 | `klar-design` | Projektinhaber | Tag `vX.Y.Z` auf den Merge-Commit setzen (`git tag -a vX.Y.Z -m "klar-design X.Y.Z" <commit>`, `git push origin vX.Y.Z`) oder auf GitHub über **Releases → Draft a new release**. |
+| 3 | `klar-finance` | Claude oder Codex | PR: in `mobile/package.json` die Abhängigkeit auf `github:klar-apps/klar-design#vX.Y.Z` heben (Lock-Datei mit npm 11), Typprüfung und Tests, Workflow **Android-Test-APK** auf dem Branch auslösen und das Ergebnis im PR festhalten. Merge nach OK. |
+| 4 | `klar-website` | Claude oder Codex | PR: `css/app.css` und `css/alternativ.css` aus dem neuen Tag unverändert nach `dist/klar-design/` kopieren, hell und dunkel, breit und schmal prüfen. Merge nach OK. |
+
+Schritt 3 und 4 sind unabhängig voneinander und können parallel laufen, beide erst nach Schritt 2. Ändert sich nur `alternativ`, entfällt Schritt 3, solange die App die Alternative nicht nutzt.
+
 ## Versionen
 
 Jede Veröffentlichung bekommt einen Tag `vX.Y.Z`, der zur Version in `package.json` passt. Änderungen stehen im [CHANGELOG](CHANGELOG.md).
