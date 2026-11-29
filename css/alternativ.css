@@ -1,0 +1,87 @@
+/* klar-design 0.1.0 · Klar (Alternative). Erzeugt aus tokens/alternativ.json, nicht von Hand ändern. */
+:root {
+  --green: #164d3f;
+  --on-green: #ffffff;
+  --mint: #e7f1ed;
+  --paper: #f7f9f8;
+  --surface: #ffffff;
+  --heading: #164d3f;
+  --ink: #123b33;
+  --muted: #587168;
+  --line: #d9e5df;
+  --divider: #d9e5df;
+  --field: #7a8f87;
+  --income: #17704f;
+  --accent: #a14ea1;
+  --secondary: #ae5aae;
+  --balance: #164d3f;
+  --on-balance: #ffffff;
+  --green-label: #c6ded1;
+  --nav: #ffffff;
+  --nav-text: #164d3f;
+  --nav-muted: #587168;
+  --nav-line: #d9e5df;
+  --nav-active: #e7f1ed;
+  --stripe: linear-gradient(90deg, #4f1f68, #b0167a, #f9810a);
+  --radius-card: 18px;
+  --radius-field: 12px;
+  --radius-button: 22px;
+  --radius-segmented: 14px;
+  --radius-segment: 11px;
+  --touch-min: 44px;
+  color-scheme: light dark;
+}
+
+/* Dunkel nach Systemeinstellung, ausser die Seite verlangt hell (data-theme="light"). */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --green: #eef2f1;
+    --on-green: #164d3f;
+    --mint: #26332f;
+    --paper: #141917;
+    --surface: #1f2623;
+    --heading: #eef2f1;
+    --ink: #eef2f1;
+    --muted: #aebdb8;
+    --line: #46524e;
+    --divider: #2e3835;
+    --field: #6e7c77;
+    --income: #7fd1ae;
+    --accent: #e0a8e0;
+    --secondary: #d58fd5;
+    --balance: #164d3f;
+    --on-balance: #ffffff;
+    --green-label: #c6ded1;
+    --nav: #1a201e;
+    --nav-text: #ffffff;
+    --nav-muted: #aebdb8;
+    --nav-line: #2e3835;
+    --nav-active: #26332f;
+  }
+}
+
+/* Dunkel erzwingen mit <html data-theme="dark">. */
+:root[data-theme="dark"] {
+  --green: #eef2f1;
+  --on-green: #164d3f;
+  --mint: #26332f;
+  --paper: #141917;
+  --surface: #1f2623;
+  --heading: #eef2f1;
+  --ink: #eef2f1;
+  --muted: #aebdb8;
+  --line: #46524e;
+  --divider: #2e3835;
+  --field: #6e7c77;
+  --income: #7fd1ae;
+  --accent: #e0a8e0;
+  --secondary: #d58fd5;
+  --balance: #164d3f;
+  --on-balance: #ffffff;
+  --green-label: #c6ded1;
+  --nav: #1a201e;
+  --nav-text: #ffffff;
+  --nav-muted: #aebdb8;
+  --nav-line: #2e3835;
+  --nav-active: #26332f;
+}

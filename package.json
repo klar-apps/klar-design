@@ -1,0 +1,21 @@
+{
+  "name": "klar-design",
+  "version": "0.1.0",
+  "description": "Farben und Formen der klar. App-Familie.",
+  "private": true,
+  "type": "module",
+  "main": "index.js",
+  "types": "index.d.ts",
+  "exports": {
+    ".": { "types": "./index.d.ts", "default": "./index.js" },
+    "./tokens/*.json": "./tokens/*.json",
+    "./css/*.css": "./css/*.css",
+    "./package.json": "./package.json"
+  },
+  "files": ["index.js", "index.d.ts", "tokens/", "css/"],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "engines": { "node": ">=22" }
+}

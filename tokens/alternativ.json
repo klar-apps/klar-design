@@ -1,0 +1,97 @@
+{
+  "name": "alternativ",
+  "label": "Klar (Alternative)",
+  "description": "Erster Website-Entwurf von Codex, auf alle Rollen der App ergänzt. Reserve, falls sich Klar deutlicher von bestehenden Banking-Apps abheben muss. Grün #164D3F, Violett als Akzent.",
+  "colors": {
+    "light": {
+      "balance": "#164D3F",
+      "balanceText": "#FFFFFF",
+      "balanceLabel": "#C6DED1",
+      "nav": "#FFFFFF",
+      "navText": "#164D3F",
+      "navMuted": "#587168",
+      "navLine": "#D9E5DF",
+      "navActive": "#E7F1ED",
+      "primary": "#164D3F",
+      "primaryText": "#FFFFFF",
+      "page": "#F7F9F8",
+      "surface": "#FFFFFF",
+      "heading": "#164D3F",
+      "text": "#123B33",
+      "muted": "#587168",
+      "line": "#D9E5DF",
+      "field": "#7A8F87",
+      "divider": "#D9E5DF",
+      "accent": "#A14EA1",
+      "soft": "#E7F1ED",
+      "secondary": "#AE5AAE",
+      "income": "#17704F"
+    },
+    "dark": {
+      "balance": "#164D3F",
+      "balanceText": "#FFFFFF",
+      "balanceLabel": "#C6DED1",
+      "nav": "#1A201E",
+      "navText": "#FFFFFF",
+      "navMuted": "#AEBDB8",
+      "navLine": "#2E3835",
+      "navActive": "#26332F",
+      "primary": "#EEF2F1",
+      "primaryText": "#164D3F",
+      "page": "#141917",
+      "surface": "#1F2623",
+      "heading": "#EEF2F1",
+      "text": "#EEF2F1",
+      "muted": "#AEBDB8",
+      "line": "#46524E",
+      "field": "#6E7C77",
+      "divider": "#2E3835",
+      "accent": "#E0A8E0",
+      "soft": "#26332F",
+      "secondary": "#D58FD5",
+      "income": "#7FD1AE"
+    }
+  },
+  "stripe": [
+    "#4F1F68",
+    "#B0167A",
+    "#F9810A"
+  ],
+  "radius": {
+    "card": 18,
+    "field": 12,
+    "button": 22,
+    "segmented": 14,
+    "segment": 11
+  },
+  "type": {
+    "heading": {
+      "size": 26,
+      "weight": 600,
+      "letterSpacing": -0.3
+    },
+    "subheading": {
+      "size": 18,
+      "weight": 600
+    },
+    "label": {
+      "size": 13,
+      "weight": 600,
+      "letterSpacing": 0.2
+    },
+    "detail": {
+      "size": 14,
+      "lineHeight": 20
+    },
+    "action": {
+      "size": 14,
+      "weight": 600
+    },
+    "input": {
+      "size": 16
+    }
+  },
+  "touch": {
+    "minHeight": 44
+  }
+}
