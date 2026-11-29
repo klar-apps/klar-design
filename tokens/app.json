@@ -1,0 +1,97 @@
+{
+  "name": "app",
+  "label": "Klar (App-Farben)",
+  "description": "Ruhiges Banking: heller Grund, weisse rahmenlose Karten, Dunkelgrün als einzige starke Farbe. Übernommen aus klar-finance mobile/src/theme.ts.",
+  "colors": {
+    "light": {
+      "balance": "#144B3C",
+      "balanceText": "#FFFFFF",
+      "balanceLabel": "#C4D2CE",
+      "nav": "#FFFFFF",
+      "navText": "#144B3C",
+      "navMuted": "#5B6863",
+      "navLine": "#E4EBE8",
+      "navActive": "#EEF2F1",
+      "primary": "#144B3C",
+      "primaryText": "#FFFFFF",
+      "page": "#F6F8F7",
+      "surface": "#FFFFFF",
+      "heading": "#144B3C",
+      "text": "#1E2B27",
+      "muted": "#5B6863",
+      "line": "#C9D5D1",
+      "field": "#7D8F88",
+      "divider": "#E4EBE8",
+      "accent": "#144B3C",
+      "soft": "#EEF2F1",
+      "secondary": "#6B7A6C",
+      "income": "#17704F"
+    },
+    "dark": {
+      "balance": "#144B3C",
+      "balanceText": "#FFFFFF",
+      "balanceLabel": "#C4D2CE",
+      "nav": "#1A201E",
+      "navText": "#FFFFFF",
+      "navMuted": "#AEBDB8",
+      "navLine": "#2E3835",
+      "navActive": "#26332F",
+      "primary": "#EEF2F1",
+      "primaryText": "#144B3C",
+      "page": "#141917",
+      "surface": "#1F2623",
+      "heading": "#EEF2F1",
+      "text": "#EEF2F1",
+      "muted": "#AEBDB8",
+      "line": "#46524E",
+      "field": "#6E7C77",
+      "divider": "#2E3835",
+      "accent": "#C4D2CE",
+      "soft": "#26332F",
+      "secondary": "#F9810A",
+      "income": "#7FD1AE"
+    }
+  },
+  "stripe": [
+    "#4F1F68",
+    "#B0167A",
+    "#F9810A"
+  ],
+  "radius": {
+    "card": 18,
+    "field": 12,
+    "button": 22,
+    "segmented": 14,
+    "segment": 11
+  },
+  "type": {
+    "heading": {
+      "size": 26,
+      "weight": 600,
+      "letterSpacing": -0.3
+    },
+    "subheading": {
+      "size": 18,
+      "weight": 600
+    },
+    "label": {
+      "size": 13,
+      "weight": 600,
+      "letterSpacing": 0.2
+    },
+    "detail": {
+      "size": 14,
+      "lineHeight": 20
+    },
+    "action": {
+      "size": 14,
+      "weight": 600
+    },
+    "input": {
+      "size": 16
+    }
+  },
+  "touch": {
+    "minHeight": 44
+  }
+}
