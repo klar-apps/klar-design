@@ -2,6 +2,10 @@
 
 Neueste Version oben.
 
+## Unveröffentlicht
+
+- **Ablauf für neue Versionen** in README und AGENTS.md: PR hier, Tag durch den Projektinhaber, PR in klar-finance mit Android-Test-APK, CSS-Kopie in klar-website.
+
 ## 0.1.0 (29.11.2026)
 
 - **Erste Version.** `tokens/app.json` übernimmt die Farben aus `klar-finance/mobile/src/theme.ts` (Stand `6b311e0`), hell und dunkel, dazu Akzentstreifen, Rundungen und Schriftgrössen aus `mobile/src/shell/ui.tsx`. Maschinell gegen `theme.ts` verglichen: identisch.
