@@ -19,7 +19,15 @@ const lower = (hex) => hex.toLowerCase();
 const vars = (colors, indent) => Object.entries(cssNames)
   .map(([role, name]) => `${indent}${name}: ${lower(colors[role])};`).join('\n');
 
-export function toCss(theme) {
+// Schriftzug «klar. <app>» als CSS-Variablen, gleich in jedem Farbsatz.
+function wordmarkCss(wordmark) {
+  const style = (prefix, { size, weight, letterSpacing }) =>
+    `  --${prefix}-size: ${size}px;\n  --${prefix}-weight: ${weight};\n  --${prefix}-tracking: ${letterSpacing}px;`;
+  return [style('wordmark', wordmark.brandStyle), style('wordmark-product', wordmark.productStyle),
+    style('wordmark-large', wordmark.large.brandStyle), style('wordmark-large-product', wordmark.large.productStyle)].join('\n');
+}
+
+export function toCss(theme, wordmark = loadWordmark()) {
   const shapes = Object.entries(theme.radius).map(([key, px]) => `  --radius-${key}: ${px}px;`).join('\n');
   return `/* klar-design ${version} · ${theme.label}. Erzeugt aus tokens/${theme.name}.json, nicht von Hand ändern. */
 :root {
@@ -27,6 +35,7 @@ ${vars(theme.colors.light, '  ')}
   --stripe: linear-gradient(90deg, ${theme.stripe.map(lower).join(', ')});
 ${shapes}
   --touch-min: ${theme.touch.minHeight}px;
+${wordmarkCss(wordmark)}
   color-scheme: light dark;
 }
 
@@ -44,21 +53,39 @@ ${vars(theme.colors.dark, '  ')}
 `;
 }
 
+// tokens/wordmark.json ist kein Farbsatz, sondern der Schriftzug für alle Sätze.
+const notThemes = ['wordmark.json'];
+
 export function loadThemes() {
-  return readdirSync(root + 'tokens').filter((file) => file.endsWith('.json')).sort()
+  return readdirSync(root + 'tokens').filter((file) => file.endsWith('.json') && !notThemes.includes(file)).sort()
     .map((file) => JSON.parse(readFileSync(root + 'tokens/' + file, 'utf8')));
 }
 
-export function toModule(themes) {
+export function loadWordmark() {
+  return JSON.parse(readFileSync(root + 'tokens/wordmark.json', 'utf8'));
+}
+
+export function toModule(themes, wordmark = loadWordmark()) {
   const body = themes.map((theme) => `export const ${theme.name} = ${JSON.stringify(theme, null, 2)};`).join('\n\n');
-  return `// klar-design ${version}. Erzeugt aus tokens/*.json, nicht von Hand ändern.\n${body}\n\nexport const themes = { ${themes.map((t) => t.name).join(', ')} };\n`;
+  return `// klar-design ${version}. Erzeugt aus tokens/*.json, nicht von Hand ändern.\n${body}\n\nexport const themes = { ${themes.map((t) => t.name).join(', ')} };
+
+export const wordmark = ${JSON.stringify(wordmark, null, 2)};
+
+/** Texte des Schriftzugs einer App: brand und product sichtbar, label für Screenreader und Fenstertitel. */
+export function wordmarkFor(app) {
+  const product = wordmark.apps[app];
+  if (!product) throw new Error('klar-design: unbekannte App ' + app);
+  return { brand: wordmark.brand, product, label: wordmark.label.replace('{app}', product) };
+}
+`;
 }
 
 export function outputs() {
   const themes = loadThemes();
+  const wordmark = loadWordmark();
   return {
-    ...Object.fromEntries(themes.map((theme) => [`css/${theme.name}.css`, toCss(theme)])),
-    'index.js': toModule(themes),
+    ...Object.fromEntries(themes.map((theme) => [`css/${theme.name}.css`, toCss(theme, wordmark)])),
+    'index.js': toModule(themes, wordmark),
   };
 }
 

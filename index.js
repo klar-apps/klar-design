@@ -1,4 +1,4 @@
-// klar-design 0.1.0. Erzeugt aus tokens/*.json, nicht von Hand ändern.
+// klar-design 0.2.0. Erzeugt aus tokens/*.json, nicht von Hand ändern.
 export const alternativ = {
   "name": "alternativ",
   "label": "Klar (Alternative)",
@@ -196,3 +196,50 @@ export const app = {
 };
 
 export const themes = { alternativ, app };
+
+export const wordmark = {
+  "name": "wordmark",
+  "description": "Schriftzug «klar. <app>» aller klar.-Apps: «klar.» kräftig, daneben der App-Name kleiner und gedämpft. Normal in der Kopfzeile (Grund nav), large für Start- und Entsperrseiten (Grund page). Gilt für jeden Farbsatz gleich.",
+  "brand": "klar.",
+  "label": "klar {app}",
+  "apps": {
+    "finance": "finance",
+    "files": "files",
+    "planner": "planner",
+    "aktiv": "aktiv"
+  },
+  "separator": " ",
+  "brandStyle": {
+    "size": 28,
+    "weight": 700,
+    "letterSpacing": -1.5,
+    "color": "navText"
+  },
+  "productStyle": {
+    "size": 20,
+    "weight": 600,
+    "letterSpacing": -0.3,
+    "color": "navMuted"
+  },
+  "large": {
+    "brandStyle": {
+      "size": 32,
+      "weight": 700,
+      "letterSpacing": -1.5,
+      "color": "heading"
+    },
+    "productStyle": {
+      "size": 22,
+      "weight": 600,
+      "letterSpacing": -0.3,
+      "color": "muted"
+    }
+  }
+};
+
+/** Texte des Schriftzugs einer App: brand und product sichtbar, label für Screenreader und Fenstertitel. */
+export function wordmarkFor(app) {
+  const product = wordmark.apps[app];
+  if (!product) throw new Error('klar-design: unbekannte App ' + app);
+  return { brand: wordmark.brand, product, label: wordmark.label.replace('{app}', product) };
+}

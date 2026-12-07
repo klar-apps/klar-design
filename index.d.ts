@@ -26,3 +26,30 @@ export interface KlarTheme {
 export declare const app: KlarTheme;
 export declare const alternativ: KlarTheme;
 export declare const themes: { app: KlarTheme; alternativ: KlarTheme };
+
+/** Die klar.-Apps mit eigenem Schriftzug. */
+export type KlarApp = 'finance' | 'files' | 'planner' | 'aktiv';
+
+export interface KlarWordmarkStyle { size: number; weight: number; letterSpacing: number; color: keyof KlarPalette }
+
+/** Schriftzug «klar. <app>» in der Kopfzeile, gleich für jeden Farbsatz. */
+export interface KlarWordmark {
+  name: 'wordmark';
+  description: string;
+  /** Sichtbarer Markenteil, mit Punkt. */
+  brand: string;
+  /** Vorlage für Screenreader und Fenstertitel, {app} wird ersetzt. */
+  label: string;
+  apps: Record<KlarApp, string>;
+  /** Zwischen Marke und App-Name, als Teil des inneren Texts: <Text>klar.<Text> files</Text></Text>. */
+  separator: string;
+  /** Farbe als Rolle der Palette (colors.light/dark). */
+  brandStyle: KlarWordmarkStyle;
+  productStyle: KlarWordmarkStyle;
+  /** Grössere Variante für Start- und Entsperrseiten, auf colors.page. */
+  large: { brandStyle: KlarWordmarkStyle; productStyle: KlarWordmarkStyle };
+}
+
+export declare const wordmark: KlarWordmark;
+/** Texte für eine App, etwa { brand: 'klar.', product: 'files', label: 'klar files' }. */
+export declare function wordmarkFor(app: KlarApp): { brand: string; product: string; label: string };
