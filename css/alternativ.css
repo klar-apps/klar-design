@@ -1,4 +1,4 @@
-/* klar-design 0.1.0 · Klar (Alternative). Erzeugt aus tokens/alternativ.json, nicht von Hand ändern. */
+/* klar-design 0.2.0 · Klar (Alternative). Erzeugt aus tokens/alternativ.json, nicht von Hand ändern. */
 :root {
   --green: #164d3f;
   --on-green: #ffffff;
@@ -29,6 +29,18 @@
   --radius-segmented: 14px;
   --radius-segment: 11px;
   --touch-min: 44px;
+  --wordmark-size: 28px;
+  --wordmark-weight: 700;
+  --wordmark-tracking: -1.5px;
+  --wordmark-product-size: 20px;
+  --wordmark-product-weight: 600;
+  --wordmark-product-tracking: -0.3px;
+  --wordmark-large-size: 32px;
+  --wordmark-large-weight: 700;
+  --wordmark-large-tracking: -1.5px;
+  --wordmark-large-product-size: 22px;
+  --wordmark-large-product-weight: 600;
+  --wordmark-large-product-tracking: -0.3px;
   color-scheme: light dark;
 }
 

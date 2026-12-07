@@ -83,3 +83,22 @@ test('index.js liefert dieselben Werte wie tokens/', async () => {
   for (const theme of themes) assert.deepEqual(module[theme.name], theme);
   assert.deepEqual(Object.keys(module.themes).sort(), themes.map((theme) => theme.name));
 });
+
+test('Schriftzug: Texte, Formen und Farben passen zu allen Sätzen', async () => {
+  const { wordmark, wordmarkFor } = await import('../index.js');
+  assert.deepEqual(Object.keys(wordmark.apps), ['finance', 'files', 'planner', 'aktiv']);
+  assert.deepEqual(wordmarkFor('files'), { brand: 'klar.', product: 'files', label: 'klar files' });
+  assert.equal(wordmarkFor('finance').label, 'klar finance');
+  assert.equal(wordmark.separator, ' ');
+  assert.equal(wordmarkFor('planner').label, 'klar planner');
+  assert.throws(() => wordmarkFor('unbekannt'));
+  for (const [variant, background] of [[wordmark, 'nav'], [wordmark.large, 'page']]) {
+    assert.ok(variant.productStyle.size < variant.brandStyle.size, 'App-Name kleiner als die Marke');
+    for (const style of [variant.brandStyle, variant.productStyle]) {
+      for (const key of ['size', 'weight', 'letterSpacing']) assert.equal(typeof style[key], 'number', key);
+      assert.ok(textPairs.some(([foreground, ground]) => foreground === style.color && ground === background),
+        `${style.color} auf ${background} muss in textPairs geprüft sein`);
+    }
+  }
+  for (const theme of themes) assert.ok(!('wordmark' in theme.colors.light), `${theme.name}: wordmark ist kein Farbsatz`);
+});

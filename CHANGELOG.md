@@ -2,8 +2,12 @@
 
 Neueste Version oben.
 
-## Unveröffentlicht
+## 0.2.0 (Unveröffentlicht, Tag folgt nach dem Merge)
 
+- **Schriftzug «klar. <app>»** in `tokens/wordmark.json`: Marke «klar.» 28 px/700 in `navText`, App-Name 20 px/600 in `navMuted`, getrennt durch ein Leerzeichen; grosse Variante 32/22 px in `heading`/`muted` für Start- und Entsperrseiten. Werte übernommen aus der Kopfzeile von klar planner. Screenreader-Text und Fenstertitel «klar <app>».
+- **JavaScript:** `wordmark` und `wordmarkFor(app)` mit Typen (`KlarApp`, `KlarWordmark`) für finance, files, planner und aktiv.
+- **CSS:** `--wordmark-*`-Variablen für die Website.
+- **Test:** Schriftzug-Texte, Formen und dass beide Farbrollen auf ihrem Grund im Kontrasttest stehen.
 - **Ablauf für neue Versionen** in README und AGENTS.md: PR hier, Tag durch den Projektinhaber, PR in klar-finance mit Android-Test-APK, CSS-Kopie in klar-website.
 
 ## 0.1.0 (29.11.2026)

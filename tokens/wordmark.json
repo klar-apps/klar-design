@@ -1,0 +1,39 @@
+{
+  "name": "wordmark",
+  "description": "Schriftzug «klar. <app>» aller klar.-Apps: «klar.» kräftig, daneben der App-Name kleiner und gedämpft. Normal in der Kopfzeile (Grund nav), large für Start- und Entsperrseiten (Grund page). Gilt für jeden Farbsatz gleich.",
+  "brand": "klar.",
+  "label": "klar {app}",
+  "apps": {
+    "finance": "finance",
+    "files": "files",
+    "planner": "planner",
+    "aktiv": "aktiv"
+  },
+  "separator": " ",
+  "brandStyle": {
+    "size": 28,
+    "weight": 700,
+    "letterSpacing": -1.5,
+    "color": "navText"
+  },
+  "productStyle": {
+    "size": 20,
+    "weight": 600,
+    "letterSpacing": -0.3,
+    "color": "navMuted"
+  },
+  "large": {
+    "brandStyle": {
+      "size": 32,
+      "weight": 700,
+      "letterSpacing": -1.5,
+      "color": "heading"
+    },
+    "productStyle": {
+      "size": 22,
+      "weight": 600,
+      "letterSpacing": -0.3,
+      "color": "muted"
+    }
+  }
+}
