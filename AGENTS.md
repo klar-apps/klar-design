@@ -2,7 +2,7 @@
 
 ## Zweck
 
-- Dieses Repository hält die Farben, Formen und den Schriftzug der klar. App-Familie. Nutzer sind `klar-apps/klar-finance`, `klar-apps/klar-files`, `klar-apps/klar-planner` (Apps) und `klar-apps/klar-website`.
+- Dieses Repository hält die Farben, Formen und den Schriftzug der klar. App-Familie. Nutzer sind `klar-apps/klar-finance`, `klar-apps/klar-files`, `klar-apps/klar-planner`, `klar-apps/klar-health` (Apps) und `klar-apps/klar-website`.
 - `tokens/*.json` ist die einzige Quelle; `tokens/wordmark.json` ist der Schriftzug, kein Farbsatz. `css/*.css` und `index.js` erzeugt `npm run build`; diese Dateien nie von Hand ändern. `index.d.ts` ist von Hand gepflegt.
 - `app` ist der aktive Farbsatz. `alternativ` ist eine Reserve: der erste Website-Entwurf, auf alle Rollen ergänzt. Ihn erhalten, bis der Projektinhaber über seinen Verbleib entscheidet.
 

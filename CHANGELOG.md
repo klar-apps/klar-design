@@ -2,7 +2,13 @@
 
 Neueste Version oben.
 
-## 0.2.0 (Unveröffentlicht, Tag folgt nach dem Merge)
+## 0.3.0 (Unveröffentlicht, Tag folgt nach dem Merge)
+
+- **Bereichsfarben für klar health:** neue Rollen `move` (Bewegung, Grün), `sleep` (Schlaf, Blau), `food` (Essen, Ocker), `heart` (Herz, Rosa), je mit weicher Spur `…Soft` für Ringe und Balken. Gedämpft, hell und dunkel; als Text mindestens 4.5:1 auf Seite, Karte und eigener Spur. In beiden Farbsätzen gleich. CSS: `--move`, `--move-soft` usw.
+- **Schriftzug:** App `health` («klar health»). `aktiv` bleibt für ältere Stände erhalten.
+- Andere Apps ändern sich nicht: Sie verwenden die neuen Rollen nicht.
+
+## 0.2.0 (07.12.2026)
 
 - **Schriftzug «klar. <app>»** in `tokens/wordmark.json`: Marke «klar.» 28 px/700 in `navText`, App-Name 20 px/600 in `navMuted`, getrennt durch ein Leerzeichen; grosse Variante 32/22 px in `heading`/`muted` für Start- und Entsperrseiten. Werte übernommen aus der Kopfzeile von klar planner. Screenreader-Text und Fenstertitel «klar <app>».
 - **JavaScript:** `wordmark` und `wordmarkFor(app)` mit Typen (`KlarApp`, `KlarWordmark`) für finance, files, planner und aktiv.
