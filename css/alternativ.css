@@ -1,4 +1,4 @@
-/* klar-design 0.2.0 · Klar (Alternative). Erzeugt aus tokens/alternativ.json, nicht von Hand ändern. */
+/* klar-design 0.3.0 · Klar (Alternative). Erzeugt aus tokens/alternativ.json, nicht von Hand ändern. */
 :root {
   --green: #164d3f;
   --on-green: #ffffff;
@@ -22,6 +22,14 @@
   --nav-muted: #587168;
   --nav-line: #d9e5df;
   --nav-active: #e7f1ed;
+  --move: #1f6b52;
+  --move-soft: #e3efe9;
+  --sleep: #3f4f86;
+  --sleep-soft: #e6e9f4;
+  --food: #94591f;
+  --food-soft: #f5eadf;
+  --heart: #a23b52;
+  --heart-soft: #f6e3e7;
   --stripe: linear-gradient(90deg, #4f1f68, #b0167a, #f9810a);
   --radius-card: 18px;
   --radius-field: 12px;
@@ -69,6 +77,14 @@
     --nav-muted: #aebdb8;
     --nav-line: #2e3835;
     --nav-active: #26332f;
+    --move: #7fd1ae;
+    --move-soft: #1e3a30;
+    --sleep: #a9b6f0;
+    --sleep-soft: #262c45;
+    --food: #e7b37a;
+    --food-soft: #3a2d1f;
+    --heart: #f29aae;
+    --heart-soft: #3d2329;
   }
 }
 
@@ -96,4 +112,12 @@
   --nav-muted: #aebdb8;
   --nav-line: #2e3835;
   --nav-active: #26332f;
+  --move: #7fd1ae;
+  --move-soft: #1e3a30;
+  --sleep: #a9b6f0;
+  --sleep-soft: #262c45;
+  --food: #e7b37a;
+  --food-soft: #3a2d1f;
+  --heart: #f29aae;
+  --heart-soft: #3d2329;
 }

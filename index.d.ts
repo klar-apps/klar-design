@@ -7,6 +7,9 @@ export interface KlarPalette {
   heading: string; text: string; muted: string;
   line: string; field: string; divider: string;
   accent: string; soft: string; secondary: string; income: string;
+  /** Bereichsfarben für Ringe, Balken und Kennzeichen (klar health): Bewegung, Schlaf, Essen, Herz, je mit weicher Spur. */
+  move: string; moveSoft: string; sleep: string; sleepSoft: string;
+  food: string; foodSoft: string; heart: string; heartSoft: string;
 }
 
 export interface KlarTextStyle { size: number; weight?: number; letterSpacing?: number; lineHeight?: number }
@@ -28,7 +31,8 @@ export declare const alternativ: KlarTheme;
 export declare const themes: { app: KlarTheme; alternativ: KlarTheme };
 
 /** Die klar.-Apps mit eigenem Schriftzug. */
-export type KlarApp = 'finance' | 'files' | 'planner' | 'aktiv';
+/** `aktiv` ist der frühere Name von health und bleibt für ältere Stände erhalten. */
+export type KlarApp = 'finance' | 'files' | 'planner' | 'aktiv' | 'health';
 
 export interface KlarWordmarkStyle { size: number; weight: number; letterSpacing: number; color: keyof KlarPalette }
 

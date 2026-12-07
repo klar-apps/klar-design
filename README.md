@@ -1,6 +1,6 @@
 # klar-design
 
-Farben, Formen und Schriftzug der klar. App-Familie. Eine Quelle für [klar finance](https://github.com/klar-apps/klar-finance), [klar files](https://github.com/klar-apps/klar-files), [klar planner](https://github.com/klar-apps/klar-planner) und die [klar. Website](https://github.com/klar-apps/klar-website).
+Farben, Formen und Schriftzug der klar. App-Familie. Eine Quelle für [klar finance](https://github.com/klar-apps/klar-finance), [klar files](https://github.com/klar-apps/klar-files), [klar planner](https://github.com/klar-apps/klar-planner), [klar health](https://github.com/klar-apps/klar-health) und die [klar. Website](https://github.com/klar-apps/klar-website).
 
 ## Inhalt
 
@@ -84,6 +84,7 @@ Dunkel folgt der Systemeinstellung. `<html data-theme="light">` oder `data-theme
 | `income` | `--income` | Gutschriften |
 | `balance` / `balanceText` / `balanceLabel` | `--balance` / `--on-balance` / `--green-label` | Kontostand-Karte (bleibt auch dunkel grün) |
 | `nav*` | `--nav`, `--nav-text`, `--nav-muted`, `--nav-line`, `--nav-active` | Kopfzeile und Navigation |
+| `move` / `sleep` / `food` / `heart` und je `…Soft` | `--move`, `--move-soft`, `--sleep`, `--sleep-soft`, `--food`, `--food-soft`, `--heart`, `--heart-soft` | Bereichsfarben von klar health (Bewegung, Schlaf, Essen, Herz): Ringe, Balken, Kennzeichen; `…Soft` als Spur dahinter. Auch als Text lesbar. |
 
 Dazu `--wordmark-*` (Schriftzug, siehe oben), `--stripe` (Akzentstreifen als Verlauf), `--radius-card`, `--radius-field`, `--radius-button`, `--radius-segmented`, `--radius-segment` und `--touch-min` (Mindesthöhe von Bedienelementen).
 
@@ -95,7 +96,7 @@ Eine Farbe oder Form ändern heisst, alle Nutzer nachzuziehen. Immer in dieser R
 |---|---|---|---|
 | 1 | `klar-design` | Claude oder Codex | PR: `tokens/*.json` ändern, `npm run build`, `npm test`, Version in `package.json` erhöhen, CHANGELOG. Merge nach OK. |
 | 2 | `klar-design` | Projektinhaber | Tag `vX.Y.Z` auf den Merge-Commit setzen (`git tag -a vX.Y.Z -m "klar-design X.Y.Z" <commit>`, `git push origin vX.Y.Z`) oder auf GitHub über **Releases → Draft a new release**. |
-| 3 | `klar-finance`, `klar-files`, `klar-planner` | Claude oder Codex | Je ein PR: in `mobile/package.json` die Abhängigkeit auf `github:klar-apps/klar-design#vX.Y.Z` heben (Lock-Datei mit npm 11), Typprüfung und Tests, Workflow **Android-Test-APK** auf dem Branch auslösen und das Ergebnis im PR festhalten. Merge nach OK. |
+| 3 | `klar-finance`, `klar-files`, `klar-planner`, `klar-health` (nur Apps, die die Änderung brauchen) | Claude oder Codex | Je ein PR: in `mobile/package.json` die Abhängigkeit auf `github:klar-apps/klar-design#vX.Y.Z` heben (Lock-Datei mit npm 11), Typprüfung und Tests, Workflow **Android-Test-APK** auf dem Branch auslösen und das Ergebnis im PR festhalten. Merge nach OK. |
 | 4 | `klar-website` | Claude oder Codex | PR: `css/app.css` und `css/alternativ.css` aus dem neuen Tag unverändert nach `dist/klar-design/` kopieren, hell und dunkel, breit und schmal prüfen. Merge nach OK. |
 
 Schritt 3 und 4 sind unabhängig voneinander und können parallel laufen, beide erst nach Schritt 2. Ändert sich nur `alternativ`, entfällt Schritt 3, solange die App die Alternative nicht nutzt.

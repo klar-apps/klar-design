@@ -24,6 +24,8 @@ const textPairs = [
   ['primaryText', 'primary'],
   ['balanceText', 'balance'], ['balanceLabel', 'balance'],
   ['navText', 'nav'], ['navMuted', 'nav'], ['navText', 'navActive'],
+  // Bereichsfarben dürfen auch Text sein: auf Seite, Karte und ihrer eigenen weichen Spur.
+  ...['move', 'sleep', 'food', 'heart'].flatMap((area) => [[area, 'page'], [area, 'surface'], [area, area + 'Soft'], ['text', area + 'Soft']]),
 ];
 // Rahmen von Eingabefeldern: mindestens 3:1 (WCAG 1.4.11).
 const fieldPairs = [['field', 'surface'], ['field', 'page']];
@@ -86,7 +88,8 @@ test('index.js liefert dieselben Werte wie tokens/', async () => {
 
 test('Schriftzug: Texte, Formen und Farben passen zu allen Sätzen', async () => {
   const { wordmark, wordmarkFor } = await import('../index.js');
-  assert.deepEqual(Object.keys(wordmark.apps), ['finance', 'files', 'planner', 'aktiv']);
+  assert.deepEqual(Object.keys(wordmark.apps), ['finance', 'files', 'planner', 'aktiv', 'health']);
+  assert.equal(wordmarkFor('health').label, 'klar health');
   assert.deepEqual(wordmarkFor('files'), { brand: 'klar.', product: 'files', label: 'klar files' });
   assert.equal(wordmarkFor('finance').label, 'klar finance');
   assert.equal(wordmark.separator, ' ');

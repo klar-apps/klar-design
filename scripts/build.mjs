@@ -13,6 +13,8 @@ export const cssNames = {
   accent: '--accent', secondary: '--secondary',
   balance: '--balance', balanceText: '--on-balance', balanceLabel: '--green-label',
   nav: '--nav', navText: '--nav-text', navMuted: '--nav-muted', navLine: '--nav-line', navActive: '--nav-active',
+  move: '--move', moveSoft: '--move-soft', sleep: '--sleep', sleepSoft: '--sleep-soft',
+  food: '--food', foodSoft: '--food-soft', heart: '--heart', heartSoft: '--heart-soft',
 };
 
 const lower = (hex) => hex.toLowerCase();

@@ -25,7 +25,15 @@
       "accent": "#A14EA1",
       "soft": "#E7F1ED",
       "secondary": "#AE5AAE",
-      "income": "#17704F"
+      "income": "#17704F",
+      "move": "#1F6B52",
+      "moveSoft": "#E3EFE9",
+      "sleep": "#3F4F86",
+      "sleepSoft": "#E6E9F4",
+      "food": "#94591F",
+      "foodSoft": "#F5EADF",
+      "heart": "#A23B52",
+      "heartSoft": "#F6E3E7"
     },
     "dark": {
       "balance": "#164D3F",
@@ -49,7 +57,15 @@
       "accent": "#E0A8E0",
       "soft": "#26332F",
       "secondary": "#D58FD5",
-      "income": "#7FD1AE"
+      "income": "#7FD1AE",
+      "move": "#7FD1AE",
+      "moveSoft": "#1E3A30",
+      "sleep": "#A9B6F0",
+      "sleepSoft": "#262C45",
+      "food": "#E7B37A",
+      "foodSoft": "#3A2D1F",
+      "heart": "#F29AAE",
+      "heartSoft": "#3D2329"
     }
   },
   "stripe": [

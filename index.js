@@ -1,4 +1,4 @@
-// klar-design 0.2.0. Erzeugt aus tokens/*.json, nicht von Hand ändern.
+// klar-design 0.3.0. Erzeugt aus tokens/*.json, nicht von Hand ändern.
 export const alternativ = {
   "name": "alternativ",
   "label": "Klar (Alternative)",
@@ -26,7 +26,15 @@ export const alternativ = {
       "accent": "#A14EA1",
       "soft": "#E7F1ED",
       "secondary": "#AE5AAE",
-      "income": "#17704F"
+      "income": "#17704F",
+      "move": "#1F6B52",
+      "moveSoft": "#E3EFE9",
+      "sleep": "#3F4F86",
+      "sleepSoft": "#E6E9F4",
+      "food": "#94591F",
+      "foodSoft": "#F5EADF",
+      "heart": "#A23B52",
+      "heartSoft": "#F6E3E7"
     },
     "dark": {
       "balance": "#164D3F",
@@ -50,7 +58,15 @@ export const alternativ = {
       "accent": "#E0A8E0",
       "soft": "#26332F",
       "secondary": "#D58FD5",
-      "income": "#7FD1AE"
+      "income": "#7FD1AE",
+      "move": "#7FD1AE",
+      "moveSoft": "#1E3A30",
+      "sleep": "#A9B6F0",
+      "sleepSoft": "#262C45",
+      "food": "#E7B37A",
+      "foodSoft": "#3A2D1F",
+      "heart": "#F29AAE",
+      "heartSoft": "#3D2329"
     }
   },
   "stripe": [
@@ -124,7 +140,15 @@ export const app = {
       "accent": "#144B3C",
       "soft": "#EEF2F1",
       "secondary": "#6B7A6C",
-      "income": "#17704F"
+      "income": "#17704F",
+      "move": "#1F6B52",
+      "moveSoft": "#E3EFE9",
+      "sleep": "#3F4F86",
+      "sleepSoft": "#E6E9F4",
+      "food": "#94591F",
+      "foodSoft": "#F5EADF",
+      "heart": "#A23B52",
+      "heartSoft": "#F6E3E7"
     },
     "dark": {
       "balance": "#144B3C",
@@ -148,7 +172,15 @@ export const app = {
       "accent": "#C4D2CE",
       "soft": "#26332F",
       "secondary": "#F9810A",
-      "income": "#7FD1AE"
+      "income": "#7FD1AE",
+      "move": "#7FD1AE",
+      "moveSoft": "#1E3A30",
+      "sleep": "#A9B6F0",
+      "sleepSoft": "#262C45",
+      "food": "#E7B37A",
+      "foodSoft": "#3A2D1F",
+      "heart": "#F29AAE",
+      "heartSoft": "#3D2329"
     }
   },
   "stripe": [
@@ -206,7 +238,8 @@ export const wordmark = {
     "finance": "finance",
     "files": "files",
     "planner": "planner",
-    "aktiv": "aktiv"
+    "aktiv": "aktiv",
+    "health": "health"
   },
   "separator": " ",
   "brandStyle": {
