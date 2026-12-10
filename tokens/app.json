@@ -73,6 +73,10 @@
     "#B0167A",
     "#F9810A"
   ],
+  "backdrop": {
+    "color": "#10201B",
+    "opacity": 0.5
+  },
   "radius": {
     "card": 18,
     "field": 12,

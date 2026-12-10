@@ -18,6 +18,9 @@ export const cssNames = {
 };
 
 const lower = (hex) => hex.toLowerCase();
+/** Abgedunkelter Hintergrund hinter Sheets und Dialogen als rgba(), wie ihn React Native und CSS verstehen. */
+export const rgba = ({ color, opacity }) =>
+  `rgba(${[1, 3, 5].map((start) => parseInt(color.slice(start, start + 2), 16)).join(', ')}, ${opacity})`;
 const vars = (colors, indent) => Object.entries(cssNames)
   .map(([role, name]) => `${indent}${name}: ${lower(colors[role])};`).join('\n');
 
@@ -35,6 +38,7 @@ export function toCss(theme, wordmark = loadWordmark()) {
 :root {
 ${vars(theme.colors.light, '  ')}
   --stripe: linear-gradient(90deg, ${theme.stripe.map(lower).join(', ')});
+  --backdrop: ${rgba(theme.backdrop)};
 ${shapes}
   --touch-min: ${theme.touch.minHeight}px;
 ${wordmarkCss(wordmark)}
@@ -70,6 +74,12 @@ export function loadWordmark() {
 export function toModule(themes, wordmark = loadWordmark()) {
   const body = themes.map((theme) => `export const ${theme.name} = ${JSON.stringify(theme, null, 2)};`).join('\n\n');
   return `// klar-design ${version}. Erzeugt aus tokens/*.json, nicht von Hand ändern.\n${body}\n\nexport const themes = { ${themes.map((t) => t.name).join(', ')} };
+
+/** Der Hintergrund hinter Sheets und Dialogen als rgba()-Text, etwa 'rgba(16, 32, 27, 0.5)'. */
+export function backdropColor(theme) {
+  const { color, opacity } = theme.backdrop;
+  return \`rgba(\${[1, 3, 5].map((start) => parseInt(color.slice(start, start + 2), 16)).join(', ')}, \${opacity})\`;
+}
 
 export const wordmark = ${JSON.stringify(wordmark, null, 2)};
 

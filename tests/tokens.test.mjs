@@ -50,6 +50,8 @@ for (const theme of themes) {
     assert.deepEqual(Object.keys(theme.type), Object.keys(reference.type));
     assert.equal(theme.stripe.length, 3);
     for (const value of theme.stripe) assert.match(value, hex);
+    assert.match(theme.backdrop.color, hex, 'backdrop.color');
+    assert.ok(theme.backdrop.opacity > 0 && theme.backdrop.opacity < 1, 'backdrop.opacity zwischen 0 und 1');
   });
 
   for (const mode of ['light', 'dark']) {
@@ -84,6 +86,12 @@ test('index.js liefert dieselben Werte wie tokens/', async () => {
   const module = await import('../index.js');
   for (const theme of themes) assert.deepEqual(module[theme.name], theme);
   assert.deepEqual(Object.keys(module.themes).sort(), themes.map((theme) => theme.name));
+});
+
+test('Hintergrund hinter Sheets: rgba() in JavaScript und CSS gleich', async () => {
+  const { backdropColor, app } = await import('../index.js');
+  assert.equal(backdropColor(app), 'rgba(16, 32, 27, 0.5)');
+  assert.ok(readFileSync(new URL('../css/app.css', import.meta.url), 'utf8').includes('--backdrop: rgba(16, 32, 27, 0.5);'));
 });
 
 test('Schriftzug: Texte, Formen und Farben passen zu allen Sätzen', async () => {

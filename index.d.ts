@@ -21,12 +21,16 @@ export interface KlarTheme {
   colors: { light: KlarPalette; dark: KlarPalette };
   /** Feiner Streifen oben: drei Farbstopps von links nach rechts. */
   stripe: [string, string, string];
+  /** Abgedunkelter Hintergrund hinter Sheets und Dialogen, hell und dunkel gleich. In React Native als backdropColor(theme). */
+  backdrop: { color: string; opacity: number };
   radius: { card: number; field: number; button: number; segmented: number; segment: number };
   type: { heading: KlarTextStyle; subheading: KlarTextStyle; label: KlarTextStyle; detail: KlarTextStyle; action: KlarTextStyle; input: KlarTextStyle };
   touch: { minHeight: number };
 }
 
 export declare const app: KlarTheme;
+/** Der Hintergrund hinter Sheets und Dialogen als rgba()-Text, etwa 'rgba(16, 32, 27, 0.5)'. */
+export declare function backdropColor(theme: KlarTheme): string;
 export declare const alternativ: KlarTheme;
 export declare const themes: { app: KlarTheme; alternativ: KlarTheme };
 

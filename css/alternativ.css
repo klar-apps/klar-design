@@ -1,4 +1,4 @@
-/* klar-design 0.3.0 · Klar (Alternative). Erzeugt aus tokens/alternativ.json, nicht von Hand ändern. */
+/* klar-design 0.4.0 · Klar (Alternative). Erzeugt aus tokens/alternativ.json, nicht von Hand ändern. */
 :root {
   --green: #164d3f;
   --on-green: #ffffff;
@@ -31,6 +31,7 @@
   --heart: #a23b52;
   --heart-soft: #f6e3e7;
   --stripe: linear-gradient(90deg, #4f1f68, #b0167a, #f9810a);
+  --backdrop: rgba(16, 32, 27, 0.5);
   --radius-card: 18px;
   --radius-field: 12px;
   --radius-button: 22px;
