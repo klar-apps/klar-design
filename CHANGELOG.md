@@ -8,7 +8,7 @@ Neueste Version oben.
 - **Hintergrund hinter Sheets und Dialogen:** neuer Wert `backdrop` (`#10201B`, Deckkraft 0.5) in beiden Farbsätzen, in JavaScript als `backdropColor(theme)`, in CSS als `--backdrop`. Übernommen aus klar planner, das ihn bisher fest eingetragen hatte.
 - Bestehende Rollen und CSS-Variablen bleiben unverändert.
 
-## 0.3.0 (09.12.2026)
+## 0.3.0 (07.12.2026)
 
 - **Bereichsfarben für klar health:** neue Rollen `move` (Bewegung, Grün), `sleep` (Schlaf, Blau), `food` (Essen, Ocker), `heart` (Herz, Rosa), je mit weicher Spur `…Soft` für Ringe und Balken. Gedämpft, hell und dunkel; als Text mindestens 4.5:1 auf Seite, Karte und eigener Spur. In beiden Farbsätzen gleich. CSS: `--move`, `--move-soft` usw.
 - **Schriftzug:** App `health` («klar health»). `aktiv` bleibt für ältere Stände erhalten.
