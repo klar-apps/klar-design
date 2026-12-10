@@ -8,6 +8,7 @@ Farben, Formen und Schriftzug der klar. App-Familie. Eine Quelle für [klar fina
 |---|---|
 | `tokens/app.json` | Die Farben der App: ruhiges Banking, Dunkelgrün als einzige starke Farbe. Hell und dunkel, Akzentstreifen, Rundungen, Schriftgrössen. |
 | `tokens/wordmark.json` | Der Schriftzug «klar. <app>» in der Kopfzeile aller Apps: Texte, Grössen, Gewichte, Farbrollen, dazu eine grössere Variante für Start- und Entsperrseiten. Gilt für jeden Farbsatz. |
+| `MUSTER.md` | Das gemeinsame Bedienmuster: Kopfzeile, Tabs, Ort und Aufbau der Optionen, Begriffe, Rückfragen, Sheets mit Tastatur, Meldungen. |
 | `tokens/alternativ.json` | Erster Website-Entwurf (Grün `#164D3F`, Violett als Akzent), auf alle Rollen der App ergänzt. Reserve. |
 | `css/*.css` | Daraus erzeugte CSS-Variablen für Websites. Nicht von Hand ändern. |
 | `index.js`, `index.d.ts` | Daraus erzeugtes JavaScript-Modul mit Typen für die App. `index.js` nicht von Hand ändern. |
@@ -21,7 +22,7 @@ Farben, Formen und Schriftzug der klar. App-Familie. Eine Quelle für [klar fina
 **App (React Native / TypeScript):** Abhängigkeit auf eine Version festlegen, nie auf `main`:
 
 ```json
-"klar-design": "github:klar-apps/klar-design#v0.2.0"
+"klar-design": "github:klar-apps/klar-design#v0.4.0"
 ```
 
 ```ts
@@ -61,6 +62,17 @@ Die Farben sind Rollen der Palette, damit hell, dunkel und beide Farbsätze stim
 
 Eine neue App bekommt ihren Namen in `tokens/wordmark.json` (`apps`) und in `KlarApp` (`index.d.ts`).
 
+## Hintergrund hinter Sheets und Dialogen
+
+`backdrop` in jedem Farbsatz: `#10201B` mit Deckkraft 0.5, hell und dunkel gleich. In der App als rgba()-Text:
+
+```ts
+import { app, backdropColor } from 'klar-design';
+<View style={{ flex: 1, backgroundColor: backdropColor(app) }} />   // 'rgba(16, 32, 27, 0.5)'
+```
+
+Auf der Website als `--backdrop`. Wie Sheets und Dialoge sich sonst verhalten, steht im [Bedienmuster](MUSTER.md#sheets-und-tastatur).
+
 ## Website
 
 **Website (HTML/CSS ohne Build-Schritt):** `css/app.css` aus dem gewünschten Versions-Tag ins eigene Repository kopieren und lokal einbinden. Nicht von einem CDN laden: Die Website lädt keine fremden Ressourcen.
@@ -86,7 +98,7 @@ Dunkel folgt der Systemeinstellung. `<html data-theme="light">` oder `data-theme
 | `nav*` | `--nav`, `--nav-text`, `--nav-muted`, `--nav-line`, `--nav-active` | Kopfzeile und Navigation |
 | `move` / `sleep` / `food` / `heart` und je `…Soft` | `--move`, `--move-soft`, `--sleep`, `--sleep-soft`, `--food`, `--food-soft`, `--heart`, `--heart-soft` | Bereichsfarben von klar health (Bewegung, Schlaf, Essen, Herz): Ringe, Balken, Kennzeichen; `…Soft` als Spur dahinter. Auch als Text lesbar. |
 
-Dazu `--wordmark-*` (Schriftzug, siehe oben), `--stripe` (Akzentstreifen als Verlauf), `--radius-card`, `--radius-field`, `--radius-button`, `--radius-segmented`, `--radius-segment` und `--touch-min` (Mindesthöhe von Bedienelementen).
+Dazu `--wordmark-*` (Schriftzug, siehe oben), `--backdrop` (Hintergrund hinter Sheets und Dialogen), `--stripe` (Akzentstreifen als Verlauf), `--radius-card`, `--radius-field`, `--radius-button`, `--radius-segmented`, `--radius-segment` und `--touch-min` (Mindesthöhe von Bedienelementen).
 
 ## Neue Version
 

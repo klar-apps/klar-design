@@ -1,4 +1,4 @@
-// klar-design 0.3.0. Erzeugt aus tokens/*.json, nicht von Hand ändern.
+// klar-design 0.4.0. Erzeugt aus tokens/*.json, nicht von Hand ändern.
 export const alternativ = {
   "name": "alternativ",
   "label": "Klar (Alternative)",
@@ -74,6 +74,10 @@ export const alternativ = {
     "#B0167A",
     "#F9810A"
   ],
+  "backdrop": {
+    "color": "#10201B",
+    "opacity": 0.5
+  },
   "radius": {
     "card": 18,
     "field": 12,
@@ -188,6 +192,10 @@ export const app = {
     "#B0167A",
     "#F9810A"
   ],
+  "backdrop": {
+    "color": "#10201B",
+    "opacity": 0.5
+  },
   "radius": {
     "card": 18,
     "field": 12,
@@ -228,6 +236,12 @@ export const app = {
 };
 
 export const themes = { alternativ, app };
+
+/** Der Hintergrund hinter Sheets und Dialogen als rgba()-Text, etwa 'rgba(16, 32, 27, 0.5)'. */
+export function backdropColor(theme) {
+  const { color, opacity } = theme.backdrop;
+  return `rgba(${[1, 3, 5].map((start) => parseInt(color.slice(start, start + 2), 16)).join(', ')}, ${opacity})`;
+}
 
 export const wordmark = {
   "name": "wordmark",
